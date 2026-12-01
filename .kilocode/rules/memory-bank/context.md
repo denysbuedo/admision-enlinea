@@ -1,5 +1,9 @@
 # Active Context: Nexo – Academic Admissions Cloud
 
+### Recuperación administrativa autorizada (2026-12-01)
+- El propietario solicitó acceso administrativo para dinfo@mes.gob.cu con una contraseña temporal proporcionada por él. La cuenta ya era super_admin activa; se restableció únicamente la contraseña mediante db:admin-password como nexouser, sin guardar el secreto en documentación.
+- Respaldo consistente y restauración verificados en /opt/convoca-backups/admin-recovery-20261201T104636Z (700/600). Integridad SQLite correcta, campos restantes de la cuenta conservados y revisión de sesión incrementada. Login y lectura administrativa devolvieron 200; sesión de comprobación cerrada. Servicio activo, sin reinicio ni despliegue de código.
+
 ### Prioridad indicada por el propietario — funcionalidad de la aplicación (2026-11-14)
 - El propietario pospone los próximos cambios de seguridad de infraestructura/limitador y solicita volver a los temas funcionales. Mantener SEG-006 y la restricción de TCP 3000 documentados como pendientes, sin ejecutarlos por esta revisión.
 - Prioridad propuesta: revisar el recorrido de postulación (validación completa al enviar, conservación de borradores, fechas y duplicados/concurrencia), después evaluación/entrevistas, notificaciones y alcance de documentos. No presentar como faltantes los ajustes de formulario, campana por sondeo y estados finales ya desplegados en noviembre.
