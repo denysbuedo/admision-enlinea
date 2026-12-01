@@ -1,5 +1,22 @@
 # Active Context: Nexo – Academic Admissions Cloud
 
+### Cambio de dominio de CONVOCA — 2026-12-01
+- Propietario confirma dominio actual convoca.reduniv.edu.cu. Login rechazaba Origin porque el guard conservaba convocatorias.reduniv.edu.cu; reproducido públicamente (GET login 200, POST nuevo Origin 403) y mediante pruebas unitarias.
+- Hotfix preparado en dev: origen canónico compartido por guard y metadatos, instrucciones de despliegue actualizadas, regresión de dominio nuevo/retirado/HTTP. No retirar la validación de origen como solución. Pendiente release; la revisión funcional de postulaciones sigue pendiente tras atender esta incidencia.
+
+### Recuperación administrativa autorizada (2026-12-01)
+- El propietario solicitó acceso administrativo para dinfo@mes.gob.cu con una contraseña temporal proporcionada por él. La cuenta ya era super_admin activa; se restableció únicamente la contraseña mediante db:admin-password como nexouser, sin guardar el secreto en documentación.
+- Respaldo consistente y restauración verificados en /opt/convoca-backups/admin-recovery-20261201T104636Z (700/600). Integridad SQLite correcta, campos restantes de la cuenta conservados y revisión de sesión incrementada. Login y lectura administrativa devolvieron 200; sesión de comprobación cerrada. Servicio activo, sin reinicio ni despliegue de código.
+
+### Prioridad indicada por el propietario — funcionalidad de la aplicación (2026-11-14)
+- El propietario pospone los próximos cambios de seguridad de infraestructura/limitador y solicita volver a los temas funcionales. Mantener SEG-006 y la restricción de TCP 3000 documentados como pendientes, sin ejecutarlos por esta revisión.
+- Prioridad propuesta: revisar el recorrido de postulación (validación completa al enviar, conservación de borradores, fechas y duplicados/concurrencia), después evaluación/entrevistas, notificaciones y alcance de documentos. No presentar como faltantes los ajustes de formulario, campana por sondeo y estados finales ya desplegados en noviembre.
+
+### SEG-006 — proxy comprobado y límites de login diseñados (2026-11-14)
+- Operador aplicó el backend convoca_backend y confirmó reload exitoso. Dos GET anónimos controlados en la VM verifican una sola XFF/X-Real-IP válida e idéntica, sustitución de valores falsos, identidad estable y origen TCP del HAProxy esperado. Sin guardar paquetes, IP, cookies o credenciales; ambos GET devolvieron 401.
+- La VM escucha 0.0.0.0:3000; UFW inactivo, iptables ACCEPT sin reglas y nftables vacío. Falta confirmar restricción en la nube/red antes de confiar en cabeceras para cuotas. No se modificaron firewall ni servicio. La lista negra compartida permanece pendiente de revisión.
+- Diseño en docs/LOGIN-RATE-LIMIT-PLAN.md: cuotas propuestas por IP/correo e IP compartida, persistencia atómica, claves HMAC, 429/Retry-After y ensayo de migración. No hay limitador implementado ni activado; siguiente paso depende de acreditar/restringir el acceso directo a TCP 3000.
+
 ### SEG-006 — guard de origen de mutaciones desplegado (2026-11-13)
 - Añadido `src/lib/same-origin.ts`: rechaza `Sec-Fetch-Site: cross-site`, `Origin: null`, valores mal formados y orígenes distintos al dominio canónico en producción. Solicitudes sin `Origin` siguen admitidas para compatibilidad no-browser.
 - Aplicado a todos los handlers API mutables existentes: auth, administración, notificaciones, programas y postulaciones. `/api/admin/seed` permanece inerte y responde 410.
