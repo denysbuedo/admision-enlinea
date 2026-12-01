@@ -31,7 +31,7 @@
 
 ## Despliegue verificado de CONVOCA — 28 de octubre de 2026
 
-- Sitio activo: `https://convocatorias.reduniv.edu.cu/`.
+- Sitio activo: `https://convoca.reduniv.edu.cu/`.
 - Aplicación: `/opt/admision-enlinea`; servicio `admision-enlinea`; usuario `nexouser`.
 - Ejecutable Bun: `/home/nexouser/.bun/bin/bun`.
 - Código del rediseño compilado: `7844d18`. Las revisiones posteriores exclusivamente documentales no requieren recompilar.
@@ -47,7 +47,7 @@ Guia paso a paso para desplegar en Ubuntu 22.04.
 
 Escenario de produccion:
 
-- URL publica: `https://convocatorias.reduniv.edu.cu`
+- URL publica: `https://convoca.reduniv.edu.cu`
 - El certificado TLS lo termina un HAProxy remoto.
 - Este servidor solo expone la aplicacion Next.js por un puerto TCP.
 - Puerto recomendado de la app: `3000`.
@@ -260,9 +260,9 @@ ufw status
 
 El HAProxy remoto debe:
 
-- Terminar TLS para `convocatorias.reduniv.edu.cu`.
+- Terminar TLS para `convoca.reduniv.edu.cu`.
 - Enviar el trafico hacia `http://<IP_DEL_SERVIDOR>:3000`.
-- Preservar el encabezado `Host: convocatorias.reduniv.edu.cu`.
+- Preservar el encabezado `Host: convoca.reduniv.edu.cu`.
 - Enviar `X-Forwarded-Proto: https`.
 - Enviar `X-Forwarded-For` con la IP real del cliente.
 
@@ -290,13 +290,13 @@ curl -I http://127.0.0.1:3000
 Desde el servidor HAProxy o desde una maquina con acceso al puerto:
 
 ```bash
-curl -I http://<IP_DEL_SERVIDOR>:3000 -H "Host: convocatorias.reduniv.edu.cu" -H "X-Forwarded-Proto: https"
+curl -I http://<IP_DEL_SERVIDOR>:3000 -H "Host: convoca.reduniv.edu.cu" -H "X-Forwarded-Proto: https"
 ```
 
 Cuando el HAProxy este apuntando al servidor, abrir:
 
 ```text
-https://convocatorias.reduniv.edu.cu
+https://convoca.reduniv.edu.cu
 ```
 
 ---
@@ -360,7 +360,7 @@ No conserves en el archivo activo la propiedad `root:root` ni modo `600`: el ser
 | Ver logs ultimas 100 lineas | `journalctl -u admision-enlinea -n 100` |
 | Ver puertos abiertos | `ss -tlnp` |
 | Probar app local | `curl -I http://127.0.0.1:3000` |
-| Probar app como HAProxy | `curl -I http://<IP_DEL_SERVIDOR>:3000 -H "Host: convocatorias.reduniv.edu.cu" -H "X-Forwarded-Proto: https"` |
+| Probar app como HAProxy | `curl -I http://<IP_DEL_SERVIDOR>:3000 -H "Host: convoca.reduniv.edu.cu" -H "X-Forwarded-Proto: https"` |
 
 ---
 
@@ -385,7 +385,7 @@ No conserves en el archivo activo la propiedad `root:root` ni modo `600`: el ser
 
 | URL | Descripcion |
 |-----|-------------|
-| `https://convocatorias.reduniv.edu.cu` | URL publica via HAProxy remoto |
+| `https://convoca.reduniv.edu.cu` | URL publica via HAProxy remoto |
 | `http://<IP_DEL_SERVIDOR>:3000` | App expuesta para el HAProxy |
 | `http://127.0.0.1:3000` | App local en el servidor |
 | `bun run db:admin-init` | Inicialización local según docs/ADMIN-OPERATIONS.md |

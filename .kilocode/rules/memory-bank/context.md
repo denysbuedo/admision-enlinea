@@ -1,5 +1,9 @@
 # Active Context: Nexo – Academic Admissions Cloud
 
+### Cambio de dominio de CONVOCA — 2026-12-01
+- Propietario confirma dominio actual convoca.reduniv.edu.cu. Login rechazaba Origin porque el guard conservaba convocatorias.reduniv.edu.cu; reproducido públicamente (GET login 200, POST nuevo Origin 403) y mediante pruebas unitarias.
+- Hotfix preparado en dev: origen canónico compartido por guard y metadatos, instrucciones de despliegue actualizadas, regresión de dominio nuevo/retirado/HTTP. No retirar la validación de origen como solución. Pendiente release; la revisión funcional de postulaciones sigue pendiente tras atender esta incidencia.
+
 ### Recuperación administrativa autorizada (2026-12-01)
 - El propietario solicitó acceso administrativo para dinfo@mes.gob.cu con una contraseña temporal proporcionada por él. La cuenta ya era super_admin activa; se restableció únicamente la contraseña mediante db:admin-password como nexouser, sin guardar el secreto en documentación.
 - Respaldo consistente y restauración verificados en /opt/convoca-backups/admin-recovery-20261201T104636Z (700/600). Integridad SQLite correcta, campos restantes de la cuenta conservados y revisión de sesión incrementada. Login y lectura administrativa devolvieron 200; sesión de comprobación cerrada. Servicio activo, sin reinicio ni despliegue de código.

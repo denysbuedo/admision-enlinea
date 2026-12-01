@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-
-const publicOrigin = 'https://convocatorias.reduniv.edu.cu';
+import { PUBLIC_ORIGIN } from './site-config';
 
 export function allowsSameOriginMutation(request: Request): boolean {
   const fetchSite = request.headers.get('sec-fetch-site')?.toLowerCase();
@@ -13,7 +12,7 @@ export function allowsSameOriginMutation(request: Request): boolean {
   try {
     const parsedOrigin = new URL(origin);
     const expectedOrigin = process.env.NODE_ENV === 'production'
-      ? publicOrigin
+      ? PUBLIC_ORIGIN
       : new URL(request.url).origin;
     return parsedOrigin.origin === origin && parsedOrigin.origin === expectedOrigin;
   } catch {

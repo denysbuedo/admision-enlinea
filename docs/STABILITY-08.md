@@ -1,5 +1,11 @@
 # Estabilización 08 — Límite de solicitudes de autenticación
 
+## Corrección por cambio de dominio — 2026-12-01
+
+El sitio pasó a `https://convoca.reduniv.edu.cu`, pero el guard de origen conservaba el dominio anterior. Reproducción pública: login GET 200 y POST con Origin del dominio nuevo 403. Una regresión unitaria reproduce el rechazo del dominio nuevo y la aceptación incorrecta del retirado.
+
+Preparado en dev: dominio canónico compartido en `src/lib/site-config.ts` para el guard y los metadatos de página; el nuevo HTTPS se admite y el dominio anterior, HTTP y orígenes ajenos se rechazan. Se mantienen el rechazo de Fetch Metadata cruzado y la compatibilidad de clientes sin Origin. Instrucciones operativas de DEPLOY actualizadas. Sin migraciones, cambios de cuentas ni de proxy. Activación y evidencia de release pendientes.
+
 Fecha: 2026-11-13. SEG-006, primer alcance. Desarrollo en `dev`, integración y despliegue desde `main` `ca1814a509286fb3d0a7e6f2b79ec94f73517dad`.
 
 ## Cambio preparado
