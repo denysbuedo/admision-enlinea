@@ -4,7 +4,12 @@
 
 El sitio pasó a `https://convoca.reduniv.edu.cu`, pero el guard de origen conservaba el dominio anterior. Reproducción pública: login GET 200 y POST con Origin del dominio nuevo 403. Una regresión unitaria reproduce el rechazo del dominio nuevo y la aceptación incorrecta del retirado.
 
-Preparado en dev: dominio canónico compartido en `src/lib/site-config.ts` para el guard y los metadatos de página; el nuevo HTTPS se admite y el dominio anterior, HTTP y orígenes ajenos se rechazan. Se mantienen el rechazo de Fetch Metadata cruzado y la compatibilidad de clientes sin Origin. Instrucciones operativas de DEPLOY actualizadas. Sin migraciones, cambios de cuentas ni de proxy. Activación y evidencia de release pendientes.
+Desarrollado en dev y desplegado desde main `3d5718270c3589ede48ffd17cd1cdabc3bed421e`: dominio canónico compartido en `src/lib/site-config.ts` para el guard y los metadatos de página; el nuevo HTTPS se admite y el dominio anterior, HTTP y orígenes ajenos se rechazan. Se mantienen el rechazo de Fetch Metadata cruzado y la compatibilidad de clientes sin Origin. Instrucciones operativas de DEPLOY actualizadas.
+
+- Validación: 182/182 pruebas locales y Linux (12 archivos), typecheck, lint focalizado y build aprobados. Build Linux del merge exacto con Bun 1.3.14 y Node 20 para tests, sin variables ni datos productivos en el candidato. Build activo `G8T7ozLys8skg4NHQ6jeI`.
+- Backup `/opt/convoca-backups/domain-20261201-3d57182`: snapshot SQLite, restauración con integridad y todos los registros/esquema iguales, fuente anterior, build anterior verificado, unidad y entorno. Directorio 700, archivos de snapshot/configuración 600. Build intercambiado atómicamente, reversión preparada; activación 1,366 s.
+- Verificación: login y catálogo 200; POST vacío del dominio nuevo 400 (llega a la validación del formulario), antiguo/ajeno/Fetch Metadata cruzado 403. Login administrativo y lectura administrativa públicos en el dominio nuevo 200; sesión de comprobación cerrada. Metadatos sociales apuntan al dominio nuevo.
+- SQLite conserva exactamente todos los registros del snapshot, esquema e integridad; dueño/modo nexouser:nexouser 660. Servicio activo, sin migraciones, cambios de cuentas ni cambios de HAProxy/firewall. La contraseña temporal restablecida anteriormente sigue funcionando.
 
 Fecha: 2026-11-13. SEG-006, primer alcance. Desarrollo en `dev`, integración y despliegue desde `main` `ca1814a509286fb3d0a7e6f2b79ec94f73517dad`.
 

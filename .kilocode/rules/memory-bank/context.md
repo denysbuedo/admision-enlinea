@@ -2,7 +2,8 @@
 
 ### Cambio de dominio de CONVOCA — 2026-12-01
 - Propietario confirma dominio actual convoca.reduniv.edu.cu. Login rechazaba Origin porque el guard conservaba convocatorias.reduniv.edu.cu; reproducido públicamente (GET login 200, POST nuevo Origin 403) y mediante pruebas unitarias.
-- Hotfix preparado en dev: origen canónico compartido por guard y metadatos, instrucciones de despliegue actualizadas, regresión de dominio nuevo/retirado/HTTP. No retirar la validación de origen como solución. Pendiente release; la revisión funcional de postulaciones sigue pendiente tras atender esta incidencia.
+- Desarrollado en dev y desplegado desde main 3d5718270c3589ede48ffd17cd1cdabc3bed421e: origen canónico compartido por guard y metadatos, instrucciones de despliegue actualizadas, regresión de dominio nuevo/retirado/HTTP. Validación local/Linux 182/182, typecheck, lint focalizado y build Bun 1.3.14 aprobados; build activo G8T7ozLys8skg4NHQ6jeI.
+- Backup /opt/convoca-backups/domain-20261201-3d57182 con snapshot/restauración, todos los registros/esquema iguales, build/código/unidad/entorno previos. Activación atómica 1,366 s. Login público con la cuenta administrativa y lectura administrativa 200; sesión de prueba cerrada; metadatos actualizados. BD íntegra y todos los registros idénticos al snapshot; nexouser:nexouser 660; sin migraciones ni cambios de proxy/cuentas. La revisión funcional de postulaciones sigue pendiente tras atender esta incidencia.
 
 ### Recuperación administrativa autorizada (2026-12-01)
 - El propietario solicitó acceso administrativo para dinfo@mes.gob.cu con una contraseña temporal proporcionada por él. La cuenta ya era super_admin activa; se restableció únicamente la contraseña mediante db:admin-password como nexouser, sin guardar el secreto en documentación.
