@@ -1,6 +1,6 @@
 # CONVOCA — Hoja de ruta de estabilidad
 
-Actualizado: 13 de noviembre de 2026. Producción actualizada desde `main` `7414a27`; respaldo, restauración y healthchecks registrados en [STABILITY-08](docs/STABILITY-08.md).
+Actualizado: 1 de diciembre de 2026. Producción actualizada desde `main` `3d57182`: login corregido para `convoca.reduniv.edu.cu`; respaldo, restauración y healthchecks registrados en [STABILITY-08](docs/STABILITY-08.md). El propietario prioriza el recorrido funcional de postulaciones y pospone el siguiente bloque de infraestructura/limitador.
 Estado: fases 0–7 continúan abiertas según sus criterios de aceptación; SEG-001–005 están desplegadas. SEG-006 está en curso; límites de cuerpos y guard de origen desplegados. El 14/11 se comprobó el saneamiento XFF aplicado por el operador. Antes del rate limiting falta acreditar que TCP 3000 solo admite al proxy: no hay firewall local; el filtro de nube/red está por confirmar. Diseño en [LOGIN-RATE-LIMIT-PLAN](docs/LOGIN-RATE-LIMIT-PLAN.md).
 Alcance: CONVOCA, su API, datos y operación. No modifica CONECTA ni APRENDE.
 

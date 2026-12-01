@@ -1,5 +1,12 @@
 # Deploy - CONVOCA
 
+## Corrección de dominio — 1 de diciembre de 2026
+
+- Dominio actual: `https://convoca.reduniv.edu.cu`. Main de aplicación `3d5718270c3589ede48ffd17cd1cdabc3bed421e`; build `G8T7ozLys8skg4NHQ6jeI`.
+- El dominio canónico para el guard de origen y los metadatos se define en `src/lib/site-config.ts`; actualizar ambos mediante esa constante al cambiar el dominio y repetir las pruebas de origen.
+- Suite local/Linux 182/182, typecheck, lint focalizado y build Linux Bun 1.3.14 aprobados. Login público administrativo y consulta administrativa 200; sesión de comprobación cerrada. Nuevo Origin válido, antiguos/ajenos rechazados.
+- Backup verificado: `/opt/convoca-backups/domain-20261201-3d57182`; snapshot/restauración y todos los registros/esquema coincidentes, builds anteriores, fuente/unidad/entorno. Servicio activo; SQLite íntegra, datos idénticos y nexouser:nexouser 660. Sin migraciones ni cambios de proxy o cuentas. Detalle en `docs/STABILITY-08.md`.
+
 ## Endurecimiento de login/registro — 13 de noviembre de 2026
 
 - Desplegado desde `main` `ca1814a509286fb3d0a7e6f2b79ec94f73517dad` en `vm-nexo`; build aislado con Bun 1.3.14, igual que la VM.
@@ -19,7 +26,7 @@
 - Verificación posterior: `/login` y `/api/programs` HTTP 200; servicio activo.
 
 
-## Última actualización desplegada — 5 de noviembre de 2026
+## Entrega de flujos de admisión — 5 de noviembre de 2026
 
 - Release `6664d6ea3dfe3ef198a0f0818c62de25b1dbc701` (`main`), desplegado en `vm-nexo` (`10.46.6.74`), aplicación `/opt/admision-enlinea`, servicio `admision-enlinea`.
 - Build Linux aislado y `typecheck` correctos en `/opt/convoca-build-6664d6e`; el servicio se activó después de compilar.
